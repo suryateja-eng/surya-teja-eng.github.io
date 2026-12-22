@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salagrama Surya Teja — AI &amp; ServiceNow Developer</title>
+<meta name="description" content="AI &amp; ServiceNow Developer building intelligent systems with Python, ServiceNow ITSM, and Cloud-native architectures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070606; --panel:#140c0c; --line:#3a1616; --red:#ff2a1f; --red-deep:#b3120b;
+  --accent:#00d4aa; --text:#f3ece8; --muted:#a39592;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+}
+
+/* -------- Light theme -------- */
+html.light{
+  --bg:#fafaf7; --panel:#ffffff; --line:#e5ddd8; --red:#c0392b; --red-deep:#a93226;
+  --accent:#00a88c; --text:#1a1a1a; --muted:#6b6b6b;
+}
+html.light .glitter{ filter:invert(0); }
+html.light .panel, html.light .card, html.light .dsa-catalog, html.light .skill-catalog,
+html.light .skill{ background:var(--panel); }
+html.light .closer .card{ background:var(--red); color:#fff; }
+html.light .closer .card{ color:#fff; }
+html.light .closer .card q{ color:#fff; }
+html.light footer{ color:var(--muted); }
+
+/* theme toggle button */
+.theme-toggle{
+  background:transparent; border:1px solid var(--line); color:var(--muted);
+  width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:1.1rem;
+  display:grid; place-items:center; transition:all .2s ease; margin-left:14px;
+}
+.theme-toggle:hover{ border-color:var(--accent); color:var(--accent); background:rgba(0,212,170,.08); }
+  --body:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","Menlo",monospace;
+  box-sizing:border-box; color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.6 var(--body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;margin:0}
+p{margin:0 0 1em;max-width:62ch}
+
+/* -------- Moving glitters (background layer) -------- */
+.glitter{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:1; overflow:hidden;
+}
+.glitter .sparkle{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 12px var(--accent), 0 0 24px #fff;
+  opacity:0;
+  animation:sparkle linear infinite;
+}
+@keyframes sparkle{
+  0%{transform:translateY(-10vh) scale(0);opacity:0}
+  20%{opacity:1}
+  80%{opacity:1}
+  100%{transform:translateY(110vh) scale(1);opacity:0}
+}
+
+/* -------- nav -------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,6,6,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav b{font-family:var(--display);font-weight:400;letter-spacing:.04em;font-size:1.2rem}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+
+/* -------- hero -------- */
+.hero{padding:56px 0 40px;perspective:1100px;position:relative;z-index:5}
+.tilt{transform:rotateX(14deg) rotateY(-10deg);transform-origin:50% 100%;transition:transform .25s ease-out}
+.hero h1{font-size:clamp(4.6rem,24vw,17rem);letter-spacing:-.01em;color:transparent;
+  background:linear-gradient(180deg,var(--red) 0%,var(--red-deep) 70%,#3a0906 100%);-webkit-background-clip:text;background-clip:text}
+.hero .name{font-family:var(--display);font-size:clamp(1.8rem,6vw,3.4rem);text-transform:uppercase;margin:6px 0 14px;color:var(--text)}
+.hero p{color:var(--muted);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--red);text-decoration:none;font-weight:700;font-size:0.95rem;position:relative;overflow:hidden;transition:color .2s,box-shadow .2s}
+.btn.solid{background:var(--red);color:#120403}
+.btn::after{
+  content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle, rgba(255,255,255,.25) 0%, transparent 60%);
+  transform:scale(0);transition:transform .3s ease-out;pointer-events:none;border-radius:inherit;
+}
+.btn:active::after{transform:scale(1.5);transition:transform .15s}
+.btn:hover{background:var(--red-deep);color:var(--text);box-shadow:0 0 20px rgba(255,42,31,.5)}
+
+/* ripple button */
+.btn.ripple::before{
+  content:"";position:absolute;border-radius:50%;transform:scale(0);opacity:0.6;background:rgba(255,255,255,.4);
+  pointer-events:none;transition:transform .6s ease-out,opacity .6s ease-out;
+}
+.btn.ripple:active::before{
+  transform:scale(2.5);opacity:0;transition:transform 0s,opacity .2s;
+}
+
+/* -------- ticker -------- */
+.ticker{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;white-space:nowrap;position:relative;z-index:5}
+.track{display:inline-flex;gap:44px;padding:14px 0;animation:slide 26s linear infinite;font-family:var(--display);font-size:1.7rem;text-transform:uppercase}
+.track span:nth-child(odd){color:var(--red)}
+.track span:nth-child(even){color:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* -------- sections -------- */
+section{padding:84px 0;position:relative;z-index:5}
+.sec-title{font-size:clamp(3rem,11vw,7rem);margin-bottom:34px}
+.sec-title em{font-style:normal;color:var(--red)}
+
+/* -------- projects -------- */
+.proj{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 40px;padding:28px 0;border-top:1px solid var(--line);position:relative}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj h3{font-size:clamp(2.2rem,6vw,3.8rem)}
+.proj h3 a{text-decoration:none}
+.proj h3 a:hover{color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{font-size:.82rem;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
+.metric{font-family:var(--display);font-size:2rem;color:var(--red);text-align:right}
+.proj .metric small{display:block;font:400 .85rem var(--body);color:var(--muted)}
+/* -------- page-load entrance animation -------- */
+.intro-overlay{
+  position:fixed; inset:0; background:var(--bg); z-index:9999;
+  display:grid; place-items:center; transition:opacity 0.9s ease;
+}
+.intro-overlay.done{opacity:0;pointer-events:none}
+.intro-logo{
+  font-family:var(--display);font-size:clamp(3rem,10vw,8rem);color:var(--red);
+  text-transform:uppercase;letter-spacing:-0.02em;opacity:0;
+  animation:introReveal 1.2s ease forwards;
+}
+@keyframes introReveal{
+  0%{opacity:0;transform:scale(0.6) rotate(-6deg)}
+  60%{opacity:1;transform:scale(1.05) rotate(1deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+.hero .name,.hero p,.hero .cta,.float,.hero-avatar{opacity:0}
+.hero.loaded .name{animation:fadeUp 0.8s ease forwards 0.3s}
+.hero.loaded p{animation:fadeUp 0.8s ease forwards 0.5s}
+.hero.loaded .cta{animation:fadeUp 0.8s ease forwards 0.7s}
+.hero.loaded .float{animation:fadeUp 0.8s ease forwards 0.2s,bob 4s ease-in-out infinite alternate}
+.hero.loaded .hero-avatar{animation:fadeUp 0.8s ease forwards 0.1s}
+@keyframes fadeUp{
+  to{opacity:1;transform:none}
+}
+
+/* -------- hero avatar styling -------- */
+.hero-avatar{
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--red);
+  box-shadow: 0 0 30px rgba(255, 42, 31, 0.4);
+  margin-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hero-avatar:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 40px var(--accent);
+}
+
+/* -------- stat -------- */
+.stat{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.stat strong{font-family:var(--display);font-weight:400;font-size:clamp(7rem,28vw,17rem);line-height:.85;color:var(--red)}
+.stat p{font-size:1.25rem}
+
+/* -------- timeline -------- */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--red)}
+.tl li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:0 0 30px 24px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;background:var(--red)}
+.tl time{font-family:var(--display);font-size:1.5rem;color:var(--red)}
+.tl h3{font-size:1.7rem;margin-bottom:4px}
+.tl p{color:var(--muted);margin:0}
+
+/* -------- skills grid -------- */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.skill{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:10px;transition:transform .2s,border-color .2s}
+.skill h4{margin:0 0 6px;font-family:var(--display);font-size:1.1rem;color:var(--text)}
+.skill p{margin:0;color:var(--muted);font-size:.9rem}
+.skill:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 0 20px rgba(255,42,31,.15)}
+.skill .badge{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.05em}
+.dsa-catalog,.skill-catalog{
+  background:var(--panel); border:1px solid var(--line); padding:24px; margin-top:20px; border-radius:10px;
+  max-height:0; overflow:hidden; transition:max-height .4s ease;
+}
+.dsa-catalog.open,.skill-catalog.open{max-height:1000px}
+.dsa-catalog h3,.skill-catalog h3{margin:0 0 12px;font-size:1.2rem;color:var(--red);text-transform:uppercase}
+.dsa-catalog p,.skill-catalog p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.dsa-catalog ul,.skill-catalog ul{margin:0;padding-left:20px}
+.dsa-catalog li,.skill-catalog li{margin:4px 0;color:var(--text)}
+
+/* -------- case studies -------- */
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:34px}
+.case-card{background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:12px;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.case-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 0 30px rgba(0,212,170,.12)}
+.case-meta{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.case-tag{font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:2px 8px;border-radius:4px}
+.case-metric{font-family:var(--display);font-size:2rem;color:var(--red);font-weight:400;line-height:1}
+.case-card h3{margin:0 0 10px;font-size:1.5rem;color:var(--text)}
+.case-card p{color:var(--muted);font-size:.93rem;margin-bottom:14px;max-width:none}
+.case-notes{list-style:none;margin:0 0 16px;padding:0;font-size:.9rem;color:var(--text)}
+.case-notes li{position:relative;padding-left:18px;margin:6px 0;color:var(--text)}
+.case-notes li::before{content:"▹";position:absolute;left:0;color:var(--accent);font-size:.8rem}
+.case-links .btn{font-size:.85rem;padding:10px 18px}
+
+/* -------- blog / writing -------- */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:34px}
+.blog-card{background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:12px;transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
+.blog-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 0 30px rgba(0,212,170,.12)}
+.blog-meta{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.blog-meta time{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.blog-tag{font-family:var(--mono);font-size:.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:2px 8px;border-radius:4px}
+.blog-card h3{margin:0 0 10px;font-size:1.3rem;line-height:1.3}
+.blog-card h3 a{color:var(--text);text-decoration:none;transition:color .2s}
+.blog-card h3 a:hover{color:var(--accent)}
+.blog-card p{color:var(--muted);font-size:.9rem;margin-bottom:16px;flex:1}
+.blog-read{font-family:var(--mono);font-size:.8rem;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;display:inline-block}
+.blog-read:hover{text-decoration:underline}
+
+/* -------- closing card -------- */
+.closer{display:grid;gap:30px;grid-template-columns:1.3fr 1fr;align-items:center}
+.closer h2{font-size:clamp(3.4rem,12vw,8rem)}
+.card{background:var(--red);color:#150403;padding:28px;transform:rotate(-2.5deg);box-shadow:0 0 60px rgba(255,42,31,.35);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(255,255,255,.1),transparent);transform:rotate(45deg);animation:shimmer 4s infinite;opacity:0}
+.card:hover::before{opacity:1}
+.card q{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase;line-height:1;quotes:none;display:block}
+@keyframes shimmer{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+
+.hero .wrap{position:relative}
+.hero h1{background-size:100% 200%;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{background-position:0 0;filter:drop-shadow(0 0 0 rgba(255,42,31,0))}to{background-position:0 45%;filter:drop-shadow(0 0 30px rgba(255,42,31,.6))}}
+.float{position:absolute;z-index:2;font:700 .8rem var(--body);padding:4px 10px;background:var(--c);color:#080808;animation:bob 4s ease-in-out infinite alternate}
+.f1{top:14%;left:46%}.f2{top:34%;right:5%;animation-delay:-1s}.f3{top:56%;left:6%;animation-delay:-2s}.f4{top:6%;right:22%;animation-delay:-3s}
+@keyframes bob{from{transform:translateY(-10px) rotate(-3deg)}to{transform:translateY(14px) rotate(3deg)}}
+.rv{opacity:0;transform:perspective(900px) rotateX(22deg) translateY(50px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card{animation:wob 3.5s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(-1deg) translateY(-8px)}}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+@media (max-width:760px){
+  nav ul{display:none}
+  .proj,.closer,.stat,.skills{grid-template-columns:1fr}
+  .metric{text-align:left}
+  .tl li{grid-template-columns:1fr;gap:2px}
+  .tilt{transform:rotateX(8deg) rotateY(-5deg)}
+}
+.car-logos{text-align:center;padding:60px 0}
+.car-logo-img{
+  width:140px; height:140px; margin:0 20px;
+  border-radius:20px;
+  object-fit:cover;
+  box-shadow:
+    0 0 40px rgba(255,42,31,.5),
+    0 20px 40px rgba(0,0,0,.6),
+    inset 0 -10px 30px rgba(0,0,0,.4),
+    inset 0 10px 20px rgba(255,255,255,.15);
+  animation:floatGlossy 6s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 30px rgba(255,42,31,.6)) brightness(1.1) contrast(1.15) saturate(1.2);
+  transition:transform .4s cubic-bezier(0.25,0.46,0.45,0.94), filter .4s;
+  background:#111;
+}
+.car-logo-img:hover{
+  transform:scale(1.15) translateY(-15px) rotate(-2deg);
+  filter:drop-shadow(0 0 50px rgba(255,42,31,.9)) brightness(1.25) contrast(1.2) saturate(1.3);
+  z-index:10;
+}
+@keyframes floatGlossy{
+  0%{transform:translateY(30px) scale(0.95) rotate(-1deg);opacity:.9}
+  20%{opacity:1}
+  50%{transform:translateY(-10px) scale(1.02) rotate(0.5deg);}
+  80%{opacity:1}
+  100%{transform:translateY(-30px) scale(1.05) rotate(1deg);opacity:.95}
+}
+.car-logo-img:nth-child(2){animation-delay: 1s;}
+.car-logo-img:nth-child(3){animation-delay: 2s;}
+
+/* -------- Highlight Section -------- */
+.highlight-section{
+  position:relative;
+  background:linear-gradient(180deg, rgba(255,42,31,.08) 0%, transparent 50%, rgba(255,42,31,.05) 100%);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:80px 0;
+}
+.highlight-section::before{
+  content:'';
+  position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:200px; height:1px;
+  background:linear-gradient(90deg, transparent, var(--red), transparent);
+}
+.section-lead{text-align:center; max-width:700px; margin:0 auto 40px; font-size:1.1rem; line-height:1.7; color:var(--muted);}
+
+/* -------- Partnerships Section -------- */
+#partnerships{padding:80px 0; background:linear-gradient(180deg, transparent 0%, rgba(0,212,170,.03) 50%, transparent 100%);}
+.partners-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; margin-top:40px;}
+.partner-card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:32px; text-align:center; transition:all .3s cubic-bezier(0.25,0.46,0.45,0.94); position:relative; overflow:hidden;}
+.partner-card::before{content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--red), var(--accent)); opacity:0; transition:opacity .3s;}
+.partner-card:hover{transform:translateY(-8px); border-color:var(--accent); box-shadow:0 20px 40px rgba(0,0,0,.4), 0 0 0 1px var(--accent);}
+.partner-card:hover::before{opacity:1;}
+.partner-logo{width:80px; height:80px; margin:0 auto 20px; display:flex; align-items:center; justify-content:center; color:var(--text); filter:drop-shadow(0 0 20px currentColor);}
+.partner-card h3{font-size:1.5rem; margin-bottom:6px; color:var(--text);}
+.partner-role{color:var(--accent); font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; font-family:var(--mono);}
+.partner-desc{color:var(--muted); font-size:.95rem; line-height:1.6;}
+html.light .partner-card{background:var(--panel); border-color:var(--line);}
+html.light .partner-card:hover{border-color:var(--accent); box-shadow:0 20px 40px rgba(0,0,0,.1), 0 0 0 1px var(--accent);}
+
+/* -------- Passions Carousel -------- */
+.passions-carousel{position:relative;overflow:hidden}
+.carousel-track{display:flex;transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);will-change:transform}
+.carousel-slide{flex:0 0 100%;min-width:100%;padding:0 20px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center}
+.carousel-slide > *{max-width:700px;margin:0 auto}
+.carousel-indicators{display:flex;gap:8px;justify-content:center;margin-top:24px}
+.carousel-indicator{width:10px;height:10px;border-radius:50%;background:var(--line);border:none;cursor:pointer;transition:all .2s}
+.carousel-indicator.active{background:var(--accent);transform:scale(1.3);width:28px;border-radius:5px}
+.carousel-indicator:hover{background:var(--accent)}
+.carousel-hint{text-align:center;margin-top:16px;font-size:.85rem;color:var(--muted);font-family:var(--mono)}
+.carousel-slide h3{font-size:clamp(2rem,5vw,3rem);margin-bottom:16px}
+.carousel-slide p{color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:20px}
+.carousel-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.carousel-tags span{font-size:.75rem;padding:4px 12px;border:1px solid var(--line);color:var(--muted);border-radius:20px;background:var(--panel)}
+.carousel-tags span:hover{border-color:var(--accent);color:var(--accent)}
+.car-logos{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.car-logos .logo-float{width:80px;height:80px;background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 0 15px rgba(255,42,31,.7));transition:transform .3s}
+.car-logos .logo-float:hover{transform:scale(1.2);}
+/* Ferrari - Prancing Horse */
+.ferrari{background:#FF0000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23FFF' d='M50 10c-22 0-40 18-40 40s18 40 40 40 40-18 40-40-18-40-40-40zm0 72c-17.7 0-32-14.3-32-32S32.3 18 50 18s32 14.3 32 32-14.3 32-32 32z'/%3E%3Cpath fill='%23000' d='M35 45c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10-10-4.5-10-10zm30 0c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10-10-4.5-10-10z'/%3E%3Cpath fill='%23FFF' d='M50 30c-8.3 0-15 6.7-15 15s6.7 15 15 15 15-6.7 15-15-6.7-15-15-15zm0 24c-5 0-9-4-9-9s4-9 9-9 9 4 9 9-4 9-9 9z'/%3E%3C/svg%3E") center/contain no-repeat;}
+/* BMW - Roundel */
+.bmw{background:#0066CC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFF'/%3E%3Cg fill='none' stroke='%230066CC' stroke-width='4'%3E%3Cpath d='M50 15a35 35 0 0 1 0 70'/%3E%3Cpath d='M50 15a35 35 0 0 0 0 70'/%3E%3C/g%3E%3Ctext x='50' y='68' font-family='Arial Black,sans-serif' font-size='28' font-weight='bold' fill='%23000' text-anchor='middle' letter-spacing='2'%3EBMW%3C/text%3E%3C/svg%3E") center/contain no-repeat;}
+/* Mercedes - Three-pointed Star */
+.mercedes{background:#00439A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23FFF'/%3E%3Ccircle cx='50' cy='50' r='42' fill='%2300439A'/%3E%3Cg stroke='%23C0C0C0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 15 L50 40 M35 55 L47 43 M65 55 L53 43'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;}
+@keyframes floatLogo{
+  0%{transform:translateY(20px) scale(0.9);opacity:0}
+  20%{opacity:1}
+  80%{opacity:1}
+  100%{transform:translateY(-20px) scale(1.1);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .logo-float{animation:none;opacity:1}
+  .track,.float,.card,.hero h1,.glitter .sparkle{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .tilt{transition:none}
+  html{scroll-behavior:auto}
+  .carousel-track{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Moving glitters background -->
+<div class="glitter" id="glitter"></div>
+
+<!-- Page-load entrance animation -->
+<div class="intro-overlay" id="introOverlay">
+  <div class="intro-logo">SST.</div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <b>SST.</b>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#case-studies">Case Studies</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#path">Path</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span class="status"><i></i>Open to work</span>
+    <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <span class="theme-icon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="float f1" style="--c:#39ff7a">python</span>
+    <span class="float f2" style="--c:#ffd23f">servicenow</span>
+    <span class="float f3" style="--c:#b48cff">ai/ml</span>
+    <span class="float f4" style="--c:#ff8a2a">cloud</span>
+    <div class="tilt" id="tilt">
+      <div style="position:relative; display:inline-block;">
+        <img src="profile.jpeg" alt="Salagrama Surya Teja" class="hero-avatar" onerror="this.src='Passport_photo.jpeg'">
+        <div style="position:absolute; bottom:25px; right:-10px; width:20px; height:20px; background:var(--accent); border-radius:50%; border:4px solid var(--bg);"></div>
+      </div>
+      <h1>AI ENGINEER</h1>
+      <div class="name">Salagrama Surya Teja</div>
+      <p>Building intelligent systems that perform at scale. Specialized in <strong>Agentic AI</strong>, <strong>Backend Systems</strong>, and <strong>Cloud-native architectures</strong>. Turning complex data into automated, high-impact products.</p>
+      <div class="cta">
+        <a class="btn solid ripple" href="#work">Explore my work</a>
+        <a class="btn ripple" href="#contact">Let's connect</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Tech stack">
+  <div class="track" aria-hidden="true">
+    <span>Data Structures and Algorithms</span><span>System Design</span><span>SQL</span><span>Docker</span><span>GitHub</span><span>APIs</span><span>ServiceNow Admin</span><span>ITSM</span><span>Cloud</span><span>LLM</span><span>DevOps</span>
+    <span>Data Structures and Algorithms</span><span>System Design</span><span>SQL</span><span>Docker</span><span>GitHub</span><span>APIs</span><span>ServiceNow Admin</span><span>ITSM</span><span>Cloud</span><span>LLM</span><span>DevOps</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="sec-title">Things I’ve <em>shipped</em></h2>
+
+    <article class="proj">
+      <div>
+        <h3><a href="#">Wealth Portfolio Management</a></h3>
+        <div class="tags"><span>Python</span><span>AI</span><span>Cloud</span></div>
+      </div>
+      <div>
+        <p>An AI-driven wealth portfolio management system that helps users track, analyze, and optimize their investments with intelligent recommendations and real-time market insights.</p>
+        <div class="metric">200ms<small>avg portfolio load</small></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3><a href="#">E-Commerce Microservices Platform</a></h3>
+        <div class="tags"><span>Node.js</span><span>AWS</span><span>Docker</span></div>
+      </div>
+      <div>
+        <p>A scalable e-commerce backend built on microservices architecture, handling product catalog, orders, payments, and inventory with containerized deployment on AWS.</p>
+        <div class="metric">40K<small>requests per day</small></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3><a href="#">JARVIS AI Voice Assistant</a></h3>
+        <div class="tags"><span>JavaScript</span><span>AI/ML</span><span>Web Speech</span></div>
+      </div>
+      <div>
+        <p>A voice-enabled AI assistant inspired by JARVIS, using speech recognition and synthesis to execute commands, answer queries, and control smart features through natural conversation.</p>
+        <div class="metric">95%<small>command accuracy</small></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="impact" style="background:var(--panel);border-block:1px solid var(--line)">
+  <div class="wrap stat">
+    <strong class="counter">40</strong>
+    <p>Percent improvement in system responsiveness across shipped AI and backend features — measured end to end, from design to on-call.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="sec-title">My <em>tech stack</em></h2>
+    <div class="skills">
+      <div class="skill" id="dsa-skill"><h4>Data Structures & Algorithms</h4><p>Python-based DSA for efficient problem-solving and competitive programming.</p><span class="badge">Python</span></div>
+      <div class="skill" id="system-design-skill"><h4>System Design</h4><p>Scalable system architecture and design patterns for high-traffic applications.</p><span class="badge">Design</span></div>
+      <div class="skill" id="sql-docker-skill"><h4>SQL & Docker</h4><p>Relational databases and containerized deployment with Docker.</p><span class="badge">Docker</span></div>
+      <div class="skill" id="github-apis-skill"><h4>GitHub & APIs</h4><p>Version control, collaborative development, and REST API integration.</p><span class="badge">GitHub</span></div>
+      <div class="skill" id="servicenow-skill"><h4>ServiceNow Admin</h4><p>ITSM, incident, problem & change workflows on the ServiceNow platform.</p><span class="badge">ServiceNow</span></div>
+      <div class="skill" id="cloud-llm-skill"><h4>Cloud & LLM</h4><p>Cloud-native architecture (AWS) and Large Language Model workflows.</p><span class="badge">AWS</span></div>
+    </div>
+    <div id="dsa-catalog" class="dsa-catalog">
+      <h3>DSA Completion Catalog</h3>
+      <p>Modules completed in Data Structures and Algorithms:</p>
+      <ul>
+        <li>✅ Arrays & Strings</li>
+        <li>✅ Linked Lists (Singly, Doubly, Circular)</li>
+        <li>✅ Stacks & Queues</li>
+        <li>✅ Trees (Binary, BST, AVL, Red-Black)</li>
+        <li>✅ Graphs (Traversal, BFS, DFS, Shortest Path)</li>
+        <li>✅ Sorting Algorithms (Quick, Merge, Heap, Insertion)</li>
+        <li>✅ Searching Algorithms (Binary Search, Ternary)</li>
+        <li>✅ Hashing & Hash Tables</li>
+        <li>✅ Dynamic Programming</li>
+        <li>✅ Greedy Algorithms</li>
+        <li>✅ Recursion & Backtracking</li>
+      </ul>
+      <p><a href="https://github.com/suryateja-eng/dsa-learning" target="_blank" rel="noopener">View my GitHub DSA repository</a></p>
+    </div>
+    <div id="system-design-catalog" class="skill-catalog">
+      <h3>System Design Concepts</h3>
+      <ul>
+        <li>Microservices architecture</li>
+        <li>Load balancing & scaling</li>
+        <li>Database sharding & partitioning</li>
+        <li>Caching strategies (Redis, Memcached)</li>
+        <li>API rate limiting & throttling</li>
+        <li>Consistency & availability trade-offs</li>
+        <li>Service discovery & registry</li>
+        <li>Event-driven architecture</li>
+      </ul>
+      <p><a href="#" target="_blank" rel="noopener">Read my system design notes</a></p>
+    </div>
+    <div id="sql-docker-catalog" class="skill-catalog">
+      <h3>SQL & Docker Mastery</h3>
+      <ul>
+        <li>Relational database design (Normalization 1NF/2NF/3NF)</li>
+        <li>Query optimization & indexing</li>
+        <li>Docker containers for database services</li>
+        <li>Docker Compose for multi-container apps</li>
+        <li>PostgreSQL & MySQL administration</li>
+        <li>Migration & backup strategies</li>
+      </ul>
+      <p><a href="#" target="_blank" rel="noopener">View SQL scripts</a></p>
+    </div>
+    <div id="github-apis-catalog" class="skill-catalog">
+      <h3>GitHub & APIs</h3>
+      <ul>
+        <li>REST API design & implementation</li>
+        <li>GitHub Actions workflows</li>
+        <li>OAuth 2.0 authentication</li>
+        <li>Rate limiting & authentication</li>
+        <li>Webhook integration</li>
+        <li>API documentation & testing</li>
+      </ul>
+      <p><a href="#" target="_blank" rel="noopener">My GitHub repositories</a></p>
+    </div>
+    <div id="servicenow-catalog" class="skill-catalog">
+      <h3>ServiceNow ITSM</h3>
+      <ul>
+        <li>Incident management workflow</li>
+        <li>Problem management & root cause analysis</li>
+        <li>Change management process</li>
+        <li>IT asset lifecycle tracking</li>
+        <li>Service catalog & request management</li>
+        <li>KB article creation & maintenance</li>
+      </ul>
+      <p><a href="#" target="_blank" rel="noopener">ServiceNow certification notes</a></p>
+    </div>
+    <div id="cloud-llm-catalog" class="skill-catalog">
+      <h3>Cloud & LLM</h3>
+      <ul>
+        <li>Cloud-native architecture (AWS)</li>
+        <li>LLM prompt engineering</li>
+        <li>Vector database integration</li>
+        <li>Serverless functions (Lambda)</li>
+        <li>S3 storage & retrieval</li>
+        <li>CI/CD pipelines with AWS CodePipeline</li>
+      </ul>
+      <p><a href="#" target="_blank" rel="noopener">AWS & AI learning path</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Case Studies Section -->
+<section id="case-studies">
+  <div class="wrap">
+    <h2 class="sec-title">Case <em>studies</em></h2>
+    <div class="case-grid">
+      <article class="case-card rv">
+        <div class="case-meta">
+          <span class="case-tag">Enterprise · ServiceNow</span>
+          <span class="case-metric">85%</span>
+        </div>
+        <h3>ServiceNow ITSM Transformation</h3>
+        <p>End-to-end ITSM implementation covering Incident, Problem, Change, and Asset Management workflows. Configured service catalog with 50+ request offerings, automated SLA tracking, and integrated knowledge base for self-service resolution.</p>
+        <ul class="case-notes">
+          <li>85% reduction in manual ticket routing through automation rules</li>
+          <li>50+ catalog items with workflow-driven approvals</li>
+          <li>KB articles cut Tier-1 volume by ~30%</li>
+        </ul>
+        <div class="case-links" style="margin-top:16px">
+          <a class="btn ripple" href="#">View details</a>
+        </div>
+      </article>
+
+      <article class="case-card rv">
+        <div class="case-meta">
+          <span class="case-tag">Architecture · Design</span>
+          <span class="case-metric">12</span>
+        </div>
+        <h3>System Design & DSA Mastery</h3>
+        <p>Comprehensive study of distributed systems patterns and competitive programming algorithms. Covers microservices, caching, sharding, consensus, plus 12 DSA modules from arrays to dynamic programming — implemented in Python with complexity analysis.</p>
+        <ul class="case-notes">
+          <li>7 core DP patterns covering 80% of contest problems</li>
+          <li>System design: load balancing, caching, rate limiting, event-driven</li>
+          <li>GitHub repo with 200+ solved problems</li>
+        </ul>
+        <div class="case-links" style="margin-top:16px">
+          <a class="btn ripple" href="https://github.com/suryateja-eng/dsa-learning" target="_blank" rel="noopener">View repo</a>
+        </div>
+      </article>
+
+      <article class="case-card rv">
+        <div class="case-meta">
+          <span class="case-tag">Cloud · AI/ML</span>
+          <span class="case-metric">99.9%</span>
+        </div>
+        <h3>Cloud-Native LLM Workflows on AWS</h3>
+        <p>Serverless architecture for running LLM inference and agentic workflows using Lambda, API Gateway, S3, and Step Functions. Designed for cost-efficient burst workloads with provisioned concurrency and vector DB integration for RAG.</p>
+        <ul class="case-notes">
+          <li>Sub-second cold starts with provisioned concurrency</li>
+          <li>Vector embeddings stored in pgvector/S3 for RAG</li>
+          <li>CI/CD via CodePipeline with automated testing</li>
+        </ul>
+        <div class="case-links" style="margin-top:16px">
+          <a class="btn ripple" href="#">View architecture</a>
+        </div>
+      </article>
+
+      <article class="case-card rv">
+        <div class="case-meta">
+          <span class="case-tag">Mobile · React Native</span>
+          <span class="case-metric">4.8★</span>
+        </div>
+        <h3>Wealth Portfolio Mobile App</h3>
+        <p>Cross-platform personal finance app tracking multi-asset portfolios (stocks, gold 22K/24K, crypto, real estate). Built with Expo Router, TypeScript, and SQLite for offline-first sync. Real-time gold rate fetching with background refresh.</p>
+        <ul class="case-notes">
+          <li>Offline-first with WatermelonDB sync to backend</li>
+          <li>4.8★ rating target with biometric auth</li>
+          <li>Push notifications for price alerts & rebalancing</li>
+        </ul>
+        <div class="case-links" style="margin-top:16px">
+          <a class="btn ripple" href="#">View project</a>
+        </div      </article>
+
+      <article class="case-card rv">
+        <div class="case-meta">
+          <span class="case-tag">AI · Voice</span>
+          <span class="case-metric">95%</span>
+        </div>
+        <h3>JARVIS AI — Multimodal Voice Assistant</h3>
+        <p>Full-stack voice assistant with wake-word detection, streaming STT/TTS, and LLM-powered command execution. React + FastAPI + Ollama for fully local inference. Supports smart-home intents, coding help, and web search via tool use.</p>
+        <ul class="case-notes">
+          <li>95% intent classification accuracy on custom dataset</li>
+          <li>Streaming responses: first token < 500ms</li>
+          <li>Extensible plugin system for new capabilities</li>
+        </ul>
+        <div class="case-links" style="margin-top:16px">
+          <a class="btn ripple" href="#">View project</a>
+        </div>
+      </article>
+
+      <article class="case-card rv">
+        <div class="case-meta">
+          <span class="case-tag">Backend · Scale</span>
+          <span class="case-metric">10K RPS</span>
+        </div>
+        <h3>High-Throughput API Gateway</h3>
+        <p>Custom API gateway handling 10K+ RPS with rate limiting, auth, request routing, and observability. Built in Go with Redis-backed token buckets, OpenTelemetry tracing, and canary deployment support via weighted routing.</p>
+        <ul class="case-notes">
+          <li>p99 latency < 50ms at 10K RPS</li>
+          <li>JWT + mTLS auth with configurable policies</li>
+          <li>Grafana dashboards + PagerDuty alerting</li>
+        </ul>
+        <div class="case-links" style="margin-top:16px">
+          <a class="btn ripple" href="#">View architecture</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Partnerships Section -->
+<section id="partnerships">
+  <div class="wrap">
+    <h2 class="sec-title">Official <em>Partnerships</em></h2>
+    <p class="section-lead">Recognized contributor and early adopter across leading developer ecosystems.</p>
+    <div class="partners-grid">
+      <article class="partner-card rv">
+        <div class="partner-logo">
+          <img src="servicenow-logo.png" alt="Adobe logo" style="max-width:140px; max-height:110px; width:100%; object-fit:contain; filter:drop-shadow(0 0 20px rgba(0,212,170,.6));">
+        </div>
+        <h3>Adobe</h3>
+        <p class="partner-role">Feedback Community Partner</p>
+        <p class="partner-desc">Active contributor shaping Creative Cloud & developer tooling roadmap through direct product feedback and beta testing.</p>
+        <ul class="case-notes" style="text-align:left; margin-top:12px;">
+          <li>Direct contributor to Adobe CX Enterprise feedback loops</li>
+          <li>Early tester for next-gen creative developer tools</li>
+        </ul>
+      </article>
+      <article class="partner-card rv">
+        <div class="partner-logo">
+          <img src="nvidia-logo.png" alt="NVIDIA logo" style="max-width:140px; max-height:110px; width:100%; object-fit:contain; filter:drop-shadow(0 0 20px rgba(118,185,0,.7));">
+        </div>
+        <h3>NVIDIA</h3>
+        <p class="partner-role">NVIDIA AI Models User</p>
+        <p class="partner-desc">Building AI agents through NVIDIA — leveraging cutting-edge models, NeMo, and accelerated infrastructure for intelligent systems.</p>
+        <ul class="case-notes" style="text-align:left; margin-top:12px;">
+          <li>Developing with TensorRT-LLM for optimized inference</li>
+          <li>Exploring edge-to-cloud AI agent workflows</li>
+        </ul>
+      </article>
+      <article class="partner-card rv">
+        <div class="partner-logo">
+          <img src="adobe-logo.png" alt="Adobe logo" style="max-width:140px; max-height:110px; width:100%; object-fit:contain; filter:drop-shadow(0 0 20px rgba(255,42,31,.6));">
+        </div>
+        <h3>ServiceNow</h3>
+        <p class="partner-role">ServiceNow Alumni & ITSM Certified Developer</p>
+        <p class="partner-desc">Designing enterprise workflows on Now Platform — Flow Designer, IntegrationHub, and custom spokes for IT operations automation.</p>
+        <ul class="case-notes" style="text-align:left; margin-top:12px;">
+          <li>Certified System Administrator & ITSM Implementer</li>
+          <li>Automated enterprise service desks & incident resolution</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Beyond Code: Cars Section -->
+<section id="cars" class="highlight-section">
+  <div class="wrap">
+    <h2 class="sec-title">Beyond Code: <em>Cars</em></h2>
+    <p class="section-lead">When I'm not debugging or designing systems, you'll find me diving into <strong>automotive engineering</strong> — the mechanical symphony of engines, the precision of aerodynamics, and the heritage of iconic marques. It's systems thinking applied to metal and motion.</p>
+    <div class="car-logos">
+      <img class="car-logo-img" src="images.jpeg" alt="Ferrari logo">
+      <img class="car-logo-img" src="41693710d7a8fa5ffe3399be78c4a5e2.jpg" alt="Car passion 1">
+      <img class="car-logo-img" src="8bb184b137c8858d430b5e8555795f31.jpg" alt="Car passion 2">
+    </div>
+  </div>
+</section>
+
+<section id="passions">
+  <div class="wrap">
+    <h2 class="sec-title">My <em>passions</em></h2>
+    <div class="passions-carousel" id="passionsCarousel">
+      <div class="carousel-track" id="carouselTrack">
+        <!-- Slide 1: Personal Story -->
+        <div class="carousel-slide rv">
+          <h3>Personal Story</h3>
+          <p>From a curious kid tinkering with code in <strong>HTML, CSS, and Python</strong> to an AI & Backend Engineer shipping production systems — my journey has been driven by a relentless desire to understand how things work under the hood. I started with <strong>Ignite Coder</strong> (2022), progressed through <strong>SkillUp Coder</strong> (C++, OS, Linux), then <strong>Become Coder</strong> (Java, DSA, competitive programming), and now build end-to-end AI products and scalable backend systems.</p>
+          <div class="carousel-tags">
+            <span>AI & ML Engineering</span>
+            <span>Backend Systems</span>
+            <span>Competitive Programming</span>
+            <span>System Design</span>
+            <span>ServiceNow ITSM</span>
+          </div>
+        </div>
+
+        <!-- Slide 2: Areas of Interest -->
+        <div class="carousel-slide rv">
+          <h3>Areas of Interest</h3>
+          <p>I'm deeply fascinated by the intersection of <strong>AI agents, distributed systems, and developer experience</strong>. Currently exploring how to make LLM-powered workflows reliable in production, building local-first AI assistants, and designing APIs that scale to millions of requests without breaking a sweat.</p>
+          <div class="carousel-tags">
+            <span>Agentic AI / LLMs</span>
+            <span>Cloud-Native (AWS)</span>
+            <span>Vector Databases & RAG</span>
+            <span>Microservices Architecture</span>
+            <span>Go / Python / TypeScript</span>
+            <span>Observability & SRE</span>
+          </div>
+        </div>
+
+        <!-- Slide 3: Values & Principles -->
+        <div class="carousel-slide rv">
+          <h3>What I Value</h3>
+          <p>Code is a means to an end — <strong>shipping reliable, maintainable systems that solve real problems</strong> is what matters. I believe in: writing boring code that works, measuring before optimizing, automating the repetitive, documenting the why not just the what, and treating incidents as learning opportunities. Production is the only truth.</p>
+          <div class="carousel-tags">
+            <span>Ship Fast, Iterate</span>
+            <span>Observability First</span>
+            <span>Automate Everything</span>
+            <span>Blameless Postmortems</span>
+            <span>Developer Experience</span>
+            <span>Continuous Learning</span>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-indicators" id="carouselIndicators">
+        <button class="carousel-indicator active" data-slide="0" aria-label="Slide 1"></button>
+        <button class="carousel-indicator" data-slide="1" aria-label="Slide 2"></button>
+        <button class="carousel-indicator" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+      <p class="carousel-hint">Swipe or use arrows to explore →</p>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <h2 class="sec-title">The <em>path</em></h2>
+    <ol class="tl">
+      <li><time>Now</time><div><h3>AI &amp; Backend Engineer</h3><p>Building AI products and backend systems end to end, from design to on-call.</p></div></li>
+      <li><time>Jan 2024 – May 2024</time><div><h3>Become Coder</h3><p>Mastered Java with OOP, Swing, AWT, and JDBC, plus JavaScript fundamentals. Applied data structures and competitive programming across Codeforces, CodeChef, LeetCode, and GeeksforGeeks.</p></div></li>
+      <li><time>Aug 2023 – Dec 2023</time><div><h3>SkillUp Coder</h3><p>Advanced into C++ OOP, operating systems, and Red Hat Linux. Strengthened problem-solving through DSA practice on LeetCode and GeeksforGeeks.</p></div></li>
+      <li><time>Oct 2022 – Jul 2023</time><div><h3>Ignite Coder</h3><p>Started programming foundations with HTML, CSS, Python, and data structures, exploring web development essentials as a technical trainee.</p></div></li>
+      <li><time>2022</time><div><h3>B.Tech, Computer Science (AI & ML)</h3><p>AI & ML focused — foundation in programming, systems, and engineering with specialization in artificial intelligence and machine learning.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Internships & Badges Section -->
+<section id="internships" style="background:var(--panel);">
+  <div class="wrap">
+    <h2 class="sec-title">Internships & <em>Badges</em></h2>
+    <div class="case-grid">
+      <article class="case-card rv">
+        <h3>AI Research Intern</h3>
+        <p class="partner-role">NVIDIA (2025)</p>
+        <p class="partner-desc">Focused on agentic workflows and LLM fine-tuning using NeMo framework.</p>
+      </article>
+      <article class="case-card rv">
+        <h3>Cloud Computing Intern</h3>
+        <p class="partner-role">APSSDC (Nov 2025 - Apr 2026)</p>
+        <p class="partner-desc">Hands-on experience in Cloud Computing, Google Cloud Services, and Cloud Technology.</p>
+      </article>
+      <article class="case-card rv">
+        <h3>Cloud Infrastructure</h3>
+        <p class="partner-role">ServiceNow (2024)</p>
+        <p class="partner-desc">Worked on ITSM automated workflows and custom integration spokes.</p>
+      </article>
+    </div>
+    <div style="margin-top: 40px;">
+      <h3 style="font-family:var(--display); font-size:1.8rem; margin-bottom:20px;">Earned Badges</h3>
+      <div style="display:flex; gap:15px; flex-wrap:wrap;">
+        <span class="tags" style="font-size:1.1rem; padding:10px 20px; border:1px solid var(--red); color:var(--red);">AWS Certified Cloud Practitioner</span>
+        <span class="tags" style="font-size:1.1rem; padding:10px 20px; border:1px solid var(--accent); color:var(--accent);">ServiceNow Certified Developer</span>
+        <span class="tags" style="font-size:1.1rem; padding:10px 20px; border:1px solid var(--muted); color:var(--text);">Python for AI - Certification</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap closer">
+    <div>
+      <h2>Less talk,<br>more deploys.</h2>
+      <p style="margin-top:20px">Hiring, or have something to build? Email me and I’ll reply within a day.</p>
+      <div class="cta">
+        <a class="btn solid ripple" href="mailto:suryatez46@gmail.com">suryatez46@gmail.com</a>
+        <a class="btn ripple" href="https://github.com/suryateja-eng" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ripple" href="https://www.linkedin.com/in/suryatejasalagrama" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="card"><q>If it isn’t in production, it’s just a rumour.</q></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Salagrama Surya Teja</span><span>Built with Python, AI, and too much coffee</span></div>
+</footer>
+
+<script>
+(function(){
+  // -------- Theme toggle --------
+  var themeToggle=document.querySelector('.theme-toggle');
+  var themeIcon=themeToggle?.querySelector('.theme-icon');
+  var prefersDark=matchMedia('(prefers-color-scheme: dark)').matches;
+  var savedTheme=localStorage.getItem('theme');
+  if(savedTheme==='light' || (!savedTheme && !prefersDark)){
+    document.documentElement.classList.add('light');
+    if(themeIcon) themeIcon.textContent='☀️';
+  }
+  themeToggle?.addEventListener('click',function(){
+    var isLight=document.documentElement.classList.toggle('light');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    if(themeIcon) themeIcon.textContent=isLight ? '☀️' : '🌙';
+  });
+
+  // -------- Page-load entrance animation --------
+  window.addEventListener('load',function(){
+    var overlay=document.getElementById('introOverlay');
+    var hero=document.querySelector('.hero');
+    setTimeout(function(){
+      overlay.classList.add('done');
+      hero.classList.add('loaded');
+    },700);
+    setTimeout(function(){overlay.remove();},1600);
+  });
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var overlay=document.getElementById('introOverlay'); if(overlay)overlay.remove();
+    var hero=document.querySelector('.hero'); if(hero)hero.classList.add('loaded');
+    return;
+  }
+
+  // -------- Skill catalog toggles --------
+  function initCatalogToggle(skillId, catalogId){
+    var skillEl=document.getElementById(skillId);
+    var catalogEl=document.getElementById(catalogId);
+    if(!skillEl || !catalogEl)return;
+    skillEl.style.cursor='pointer';
+    catalogEl.classList.remove('open');
+    catalogEl.style.maxHeight='0';
+    skillEl.addEventListener('click',function(){
+      if(catalogEl.classList.contains('open')){
+        catalogEl.classList.remove('open');
+        catalogEl.style.maxHeight='0';
+      }else{
+        // Close all other catalogs first
+        var allCatalogs=document.querySelectorAll('.skill-catalog.open');
+        allCatalogs.forEach(function(c){ c.classList.remove('open'); c.style.maxHeight='0'; });
+        // Open this one
+        catalogEl.classList.add('open');
+        catalogEl.style.maxHeight=catalogEl.scrollHeight+'px';
+      }
+    });
+  }
+
+  initCatalogToggle('dsa-skill','dsa-catalog');
+  initCatalogToggle('system-design-skill','system-design-catalog');
+  initCatalogToggle('sql-docker-skill','sql-docker-catalog');
+  initCatalogToggle('github-apis-skill','github-apis-catalog');
+  initCatalogToggle('servicenow-skill','servicenow-catalog');
+  initCatalogToggle('cloud-llm-skill','cloud-llm-catalog');
+
+  // -------- Moving glitters --------
+  const glitter = document.getElementById('glitter');
+  const colors = ['#00d4aa','#ffffff','#ff2a1f','#b48cff','#ffd23f'];
+  function spawn(){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    const size=Math.random()*8+4;
+    s.style.width=size+'px'; s.style.height=size+'px';
+    s.style.left=Math.random()*100+'vw';
+    s.style.background=colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDuration=(Math.random()*3+2)+'s';
+    s.style.animationDelay=Math.random()*2+'s';
+    glitter.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
+  }
+  setInterval(spawn,150);
+  for(let i=0;i<60;i++){setTimeout(spawn,i*40);}
+
+  // -------- Add animated gradient background to Hero --------
+  document.querySelector('.hero').style.background = 'linear-gradient(135deg, rgba(7,6,6,1) 0%, rgba(20,12,12,1) 100%)';
+  document.querySelector('.hero').style.backgroundSize = '400% 400%';
+  document.querySelector('.hero').style.animation = 'gradientBG 15s ease infinite';
+  const styleSheet = document.createElement("style");
+  styleSheet.innerText = `
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .case-card, .skill, .partner-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .scroll-indicator {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      width: 30px; height: 50px; border: 2px solid var(--muted); border-radius: 15px;
+      display: flex; justify-content: center; padding-top: 10px; opacity: 0.6;
+    }
+    .scroll-indicator::after {
+      content: ''; width: 6px; height: 6px; background: var(--muted);
+      border-radius: 50%; animation: scrollDown 2s infinite;
+    }
+    @keyframes scrollDown {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(20px); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(styleSheet);
+
+  // -------- Add Scroll Indicator --------
+  const scrollInd = document.createElement('div');
+  scrollInd.className = 'scroll-indicator';
+  document.querySelector('.hero .wrap').appendChild(scrollInd);
+
+  // -------- Hero tilt effect --------
+  const el=document.getElementById('tilt'),px=0,py=0;
+  addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+  (function frame(t){
+    var s=Math.min(scrollY/500,1);
+    var rx=14*(1-s)+Math.sin(t/1400)*3-py*6;
+    var ry=-10*(1-s)+Math.cos(t/1900)*4+px*8;
+    el.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY('+(-s*30).toFixed(1)+'px)';
+    requestAnimationFrame(frame);
+  })(0);
+
+  // -------- Passions Carousel --------
+  var carouselTrack=document.getElementById('carouselTrack');
+  var carouselIndicators=document.querySelectorAll('.carousel-indicator');
+  var currentSlide=0;
+  var totalSlides=carouselIndicators.length;
+  var isDragging=false;
+  var startX=0;
+  var startTranslate=0;
+
+  function goToSlide(index){
+    if(index<0) index=0;
+    if(index>=totalSlides) index=totalSlides-1;
+    currentSlide=index;
+    carouselTrack.style.transform='translateX('+(-currentSlide*100)+'%)';
+    carouselIndicators.forEach(function(btn,i){
+      btn.classList.toggle('active', i===currentSlide);
+      btn.setAttribute('aria-selected', i===currentSlide);
+    });
+  }
+
+  carouselIndicators.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      goToSlide(parseInt(btn.dataset.slide,10));
+    });
+  });
+
+  // Touch/mouse drag support
+  carouselTrack.addEventListener('pointerdown',function(e){
+    isDragging=true;
+    startX=e.clientX;
+    startTranslate=-currentSlide*100;
+    carouselTrack.style.transition='none';
+    carouselTrack.setPointerCapture(e.pointerId);
+  });
+
+  carouselTrack.addEventListener('pointermove',function(e){
+    if(!isDragging) return;
+    var deltaX=e.clientX-startX;
+    var width=carouselTrack.parentElement.clientWidth;
+    var deltaPercent=(deltaX/width)*100;
+    carouselTrack.style.transform='translateX('+(startTranslate+deltaPercent)+'%)';
+  });
+
+  carouselTrack.addEventListener('pointerup',function(e){
+    if(!isDragging) return;
+    isDragging=false;
+    carouselTrack.style.transition='transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)';
+    var deltaX=e.clientX-startX;
+    var width=carouselTrack.parentElement.clientWidth;
+    var threshold=width*0.15;
+    if(deltaX<-threshold && currentSlide<totalSlides-1) goToSlide(currentSlide+1);
+    else if(deltaX>threshold && currentSlide>0) goToSlide(currentSlide-1);
+    else goToSlide(currentSlide);
+    carouselTrack.releasePointerCapture(e.pointerId);
+  });
+
+  carouselTrack.addEventListener('pointerleave',function(e){
+    if(isDragging){
+      isDragging=false;
+      carouselTrack.style.transition='transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)';
+      goToSlide(currentSlide);
+    }
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown',function(e){
+    if(e.target.closest('#passionsCarousel')){
+      if(e.key==='ArrowLeft') goToSlide(currentSlide-1);
+      else if(e.key==='ArrowRight') goToSlide(currentSlide+1);
+    }
+  });
+
+  // Auto-advance carousel (optional, pauses on hover)
+  var autoAdvanceInterval;
+  function startAutoAdvance(){
+    autoAdvanceInterval=setInterval(function(){
+      if(!document.querySelector('#passionsCarousel:hover')){
+        goToSlide((currentSlide+1)%totalSlides);
+      }
+    },6000);
+  }
+  startAutoAdvance();
+
+  // -------- Scroll reveal + counter --------
+  var items=document.querySelectorAll('.proj,.case-card,.partner-card,.stat p,.tl li,.sec-title,.closer h2,.closer p,.closer .cta,.stat strong,.skill,.carousel-slide');
+  items.forEach(function(n){n.classList.add('rv')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var n=e.target;n.classList.add('in');io.unobserve(n);
+    if(n.matches('.stat strong')){var t0=performance.now();(function c(t){var k=Math.min((t-t0)/1400,1);n.textContent=Math.round(40*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(c)})(t0)}
+  })},{threshold:.2});
+  items.forEach(function(n){io.observe(n)});
+})();
+</script>
+</body>
+</html>
